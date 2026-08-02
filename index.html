@@ -4,70 +4,118 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>આજનો વારો</title>
+
 <style>
 body{
+    margin:0;
     font-family:Arial,sans-serif;
-    text-align:center;
-    margin-top:60px;
-    background:#f5f5f5;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
 }
 .card{
-    display:inline-block;
-    background:white;
+    background:#fff;
+    width:90%;
+    max-width:400px;
     padding:25px;
-    border-radius:15px;
-    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
 }
-h1{color:#0066cc;}
-.date{
+h1{
+    color:#007AFF;
+    margin-bottom:15px;
+}
+#date{
     font-size:22px;
-    margin:15px 0;
+    margin-bottom:15px;
 }
-.name{
+#name{
     font-size:36px;
-    color:red;
+    color:#d60000;
     font-weight:bold;
+    margin-bottom:25px;
+}
+button{
+    padding:12px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#007AFF;
+    color:white;
+    margin:5px;
+}
+button:active{
+    transform:scale(0.96);
 }
 </style>
 </head>
+
 <body>
 
 <div class="card">
     <h1>આજનો વારો</h1>
 
-    <div class="date" id="date"></div>
+    <div id="date"></div>
 
-    <div class="name" id="name"></div>
+    <div id="name"></div>
+
+    <button onclick="previousDay()">◀ Previous</button>
+    <button onclick="today()">Today</button>
+    <button onclick="nextDay()">Next ▶</button>
 </div>
 
 <script>
-const names = [
-    "Dilipbhai",
-    "Vipulbhai",
-    "Hemanshubhai",
-    "Pakalal",
-    "Chetan"
+const names=[
+"Dilipbhai",
+"Vipulbhai",
+"Hemanshubhai",
+"Pakalal",
+"Chetan"
 ];
 
-// 02-08-2026 થી Dilipbhai
-const startDate = new Date("2026-08-02");
-
-const today = new Date();
-
+const startDate=new Date(2026,7,2); // 2 Aug 2026
 startDate.setHours(0,0,0,0);
-today.setHours(0,0,0,0);
 
-const diffDays = Math.floor((today - startDate) / (1000*60*60*24));
-const index = ((diffDays % 5) + 5) % 5;
+let currentDate=new Date();
+currentDate.setHours(0,0,0,0);
 
-// તારીખ બતાવો
-document.getElementById("date").innerHTML =
-    "તારીખ: " +
-    today.toLocaleDateString("en-GB");
+function show(){
 
-// નામ બતાવો
-document.getElementById("name").innerHTML =
-    names[index];
+let diff=Math.floor((currentDate-startDate)/(1000*60*60*24));
+let index=((diff%5)+5)%5;
+
+const weekday=currentDate.toLocaleDateString("gu-IN",{weekday:"long"});
+const date=currentDate.toLocaleDateString("en-GB");
+
+document.getElementById("date").innerHTML=
+weekday+"<br>"+date;
+
+document.getElementById("name").innerHTML=
+names[index];
+
+}
+
+function nextDay(){
+currentDate.setDate(currentDate.getDate()+1);
+show();
+}
+
+function previousDay(){
+currentDate.setDate(currentDate.getDate()-1);
+show();
+}
+
+function today(){
+currentDate=new Date();
+currentDate.setHours(0,0,0,0);
+show();
+}
+
+show();
+
 </script>
 
 </body>
